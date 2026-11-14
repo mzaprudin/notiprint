@@ -1,26 +1,18 @@
-# NotiPrint
+<p align="center"><strong>English</strong> · <a href="README.RU.md">Русский</a></p>
 
-[Русская версия](README.RU.md)
+<h1><img src="assets/readme/hero-en.svg" width="100%" alt="NotiPrint — phone notifications on paper"></h1>
 
-NotiPrint saves incoming SMS, missed calls, and calendar notifications on an Android phone, then prints them on a Bluetooth thermal printer. Large text on paper lets a family member receive an important message without opening the app.
+Android app that prints **SMS, missed calls and calendar notifications** on a Bluetooth thermal printer. A printed notification draws more attention and stays in view.
 
-Accepted events enter a local database before printing. The queue survives a restart, waits through the night interval, and retries when a printer is switched off or out of range. Event data stays on the phone.
+Events are **saved before printing**. The local queue survives an app restart, holds messages overnight and retries after printer connection failures. The app stores data on the phone and requires no Internet connection.
 
-```mermaid
-flowchart TD
-    A[SMS or Android notification] --> B[Classification and sender filters]
-    B --> C[(Room event queue)]
-    C --> D[WorkManager print worker]
-    D --> E[384-dot text bitmap]
-    E --> F[ESC/POS raster commands]
-    F --> G[Bluetooth SPP thermal printer]
-```
+[Quick start](#quick-start) · [Engineering decisions](#engineering-decisions) · [Verification](#verification)
 
 ## Engineering decisions
 
-- **Save before sending.** [Room](app/src/main/java/ru/notiprint/data/PrintJobDao.kt) stores event content and print status. Printer failures leave work in the queue; interrupted jobs return to it on the next run. WorkManager schedules immediate, morning, and delayed retry work.
-- **Serialize recovery with printing.** A shared [coroutine lock](app/src/main/java/ru/notiprint/printer/PrinterConnectionGate.kt) covers queue recovery, job selection, printing, and failure updates. All worker chains and the manual test use this lock, so a second worker cannot reclaim a job while the first sends it.
-- **Render text before transport.** The app renders Cyrillic as a [384-dot bitmap](app/src/main/java/ru/notiprint/printer/NotificationBitmapRenderer.kt), avoiding printer code-page settings. [ESC/POS raster bands](app/src/main/java/ru/notiprint/printer/EscPosRasterEncoder.kt) go over one Bluetooth Classic Serial Port Profile (SPP) connection without pauses between bands; each receipt ends with a flush and an estimated wait for the printer to finish.
+- **Recover interrupted work.** [Room](app/src/main/java/ru/notiprint/data/PrintJobDao.kt) stores each event and its print status. Unfinished jobs return to the queue; WorkManager schedules printing, delayed retries and the morning run.
+- **Serialize printer access.** A shared [coroutine lock](app/src/main/java/ru/notiprint/printer/PrinterConnectionGate.kt) covers queue recovery, job selection, sending and failure updates. Queue workers and the manual test share it, so one worker cannot reclaim a job another is still sending.
+- **Print Cyrillic as an image.** Android renders text into a [384-dot bitmap](app/src/main/java/ru/notiprint/printer/NotificationBitmapRenderer.kt), independent of the printer's code page. [ESC/POS raster bands](app/src/main/java/ru/notiprint/printer/EscPosRasterEncoder.kt) travel over one Bluetooth Classic Serial Port Profile (SPP) connection per batch, without pauses between bands. Each receipt ends with a flush and an estimated wait for printing to finish.
 
 The app also includes a configurable night interval, a local sender blacklist, an option to ignore SMS from unknown numeric senders, and a diagnostic print page. Alphabetic Sender IDs such as `МЧС` remain eligible when the unknown-number filter is enabled.
 
@@ -35,7 +27,13 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 On Windows, the build command is `.\gradlew.bat :app:assembleDebug`. An APK can also be copied to the phone and opened from its file manager.
 
-On first launch, select an already paired printer, grant the requested permissions and notification access, then run **Тестовая печать** (Test print). Background operation and autostart settings depend on the phone manufacturer. The default night interval is **22:00–08:00**.
+On first launch:
+
+1. Select an already paired printer.
+2. Grant the requested permissions and notification access.
+3. Run **Тестовая печать** (Test print) to check the connection and output.
+
+The interface and printed headings are in Russian. Background operation and autostart settings depend on the phone manufacturer. The default night interval is **22:00–08:00**.
 
 ## Verification
 

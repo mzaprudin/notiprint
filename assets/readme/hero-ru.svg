@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
+  <title id="title">NotiPrint — уведомления с телефона на бумаге</title>
+  <desc id="desc">Иллюстрация назначения: СМС, пропущенные звонки и события календаря на телефоне передаются по Bluetooth на термопринтер. Условные строки на бумаге обозначают печатный текст.</desc>
+  <rect width="1200" height="440" rx="24" fill="#251c2b"/>
+  <g id="title-block" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+    <text x="52" y="178" font-size="104" font-weight="700" letter-spacing="-4" fill="#fbf1e5">Noti<tspan fill="#ffae7d">Print</tspan></text>
+    <text x="56" y="283" font-size="42" fill="#fbf1e5">Уведомления</text>
+    <text x="56" y="337" font-size="42" fill="#fbf1e5">на бумаге</text>
+  </g>
+  <g id="phone-to-paper" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <g id="phone">
+      <rect x="704" y="76" width="160" height="270" rx="22" fill="#251c2b" stroke="#b8a8bd"/>
+      <path d="M762 91h44" stroke="#b8a8bd" stroke-width="4"/>
+      <rect x="718" y="108" width="132" height="206" rx="8" fill="#34263b"/>
+      <circle cx="784" cy="330" r="4" fill="#b8a8bd"/>
+      <g id="sms" stroke="#ffae7d" fill="none">
+        <path d="M735 133h21a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4h-12l-9 7v-7a4 4 0 0 1-4-4v-13a4 4 0 0 1 4-4Z"/>
+        <path d="M739 141h13M739 147h8"/>
+      </g>
+      <g id="missed-call" fill="none" stroke="#ffae7d">
+        <path d="m737 197-4 4c-1 13 9 23 22 22l4-4-7-7-4 3c-4-2-6-4-8-8l3-4Z"/>
+      </g>
+      <g id="calendar" fill="none" stroke="#ffae7d">
+        <rect x="732" y="266" width="28" height="25" rx="3"/>
+        <path d="M738 262v8M754 262v8M732 275h28M739 282h4"/>
+      </g>
+      <g id="event-lines" stroke="#b8a8bd" stroke-width="4">
+        <path d="M778 139h55M778 151h39M778 203h55M778 215h43M778 271h55M778 283h33"/>
+      </g>
+    </g>
+    <g id="bluetooth-link" stroke="#dbc58d" fill="none">
+      <path d="M916 156v40l14-10-28-20m0 20 28-20-14-10"/>
+      <path d="M882 225h70m-9-9 9 9-9 9"/>
+    </g>
+    <g id="thermal-printer">
+      <rect x="998" y="122" width="120" height="66" rx="3" fill="#fbf1e5"/>
+      <rect x="970" y="164" width="176" height="122" rx="16" fill="#34263b" stroke="#b8a8bd"/>
+      <circle cx="1124" cy="186" r="5" fill="#dbc58d"/>
+      <path d="M987 226h142" stroke="#251c2b" stroke-width="8"/>
+      <path d="M998 226h120v166l-10-7-10 7-10-7-10 7-10-7-10 7-10-7-10 7-10-7-10 7-10-7-10 7Z" fill="#fbf1e5"/>
+      <g id="receipt-lines" stroke="#251c2b">
+        <path d="M1014 251h64" stroke-width="6"/>
+        <path d="M1014 272h88M1014 285h88M1014 298h56M1014 324h88M1014 337h72M1014 350h80"/>
+      </g>
+    </g>
+  </g>
+</svg>
